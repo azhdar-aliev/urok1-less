@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/reset.css" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/users.css">
+    <link rel="stylesheet" href="styles/profile.css" />
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="wrapper">
+      <div class="particle"></div>
+      <div class="particle-x"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle-x"></div>
+      <div class="particle"></div>
+
+
+      <header class="header container">
+        <a href="./index.html" class="logo">Ecomora</a>
+        <nav class="nav">
+          <a href="./daschbord.html" class="link">Dashboard</a>
+          <a href="./index.html" class="link">Products</a>
+          <a href="" class="link">Purchases</a>
+          <a href="./users.html" class="link__active">Users</a>
+          <a href="" class="link">Analytics</a>
+          <a href="" class="link">Setings</a>
+        </nav>
+        <a href="./profile.html" class="profile">
+          <img src="./img/img.png" alt="" />
+          <p>Adriano Darvin</p>
+          <img class="profile__img" src="./img/care.svg" alt="" />
+        </a>
+      </header>
+
+      <div class="profile-card container">
+    <img 
+      src="./img/img.png" 
+      alt="Фото пользователя" 
+      class="profile-photo"
+      draggable="false"
+    />
+    <form id="profileForm" autocomplete="off">
+      <div>
+        <label for="surname">Фамилия</label>
+        <input type="text" id="surname" name="surname" value="Иванова" required />
+      </div>
+      <div>
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" value="Мария" required />
+      </div>
+      <div>
+        <label for="email">Почта</label>
+        <input type="email" id="email" name="email" value="maria.ivanova@example.com" required />
+      </div>
+      <div>
+        <label for="phone">Номер телефона</label>
+        <input type="tel" id="phone" name="phone" value="+7 (999) 123-45-67" pattern="^\+?\d{1,15}$" required />
+      </div>
+      <div>
+        <label for="dob">Дата рождения</label>
+        <input type="date" id="dob" name="dob" value="1990-05-15" required />
+      </div>
+      <div class="buttons">
+        <button type="button" id="editBtn">Изменить</button>
+        <button type="submit" id="saveBtn" disabled>Сохранить</button>
+      </div>
+    </form>
+      </div>
+      
+    </div>
+    <script src="./profile.js"></script>
+</body>
+</html>

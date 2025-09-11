@@ -14,17 +14,17 @@
         <a href="./index.html" class="logo">Ecomora</a>
         <nav class="nav">
           <a href="./daschbord.html" class="link">Dashboard</a>
-          <a href="./index.html" class="link__active">Products</a>
+          <a href="./index.html" class="link">Products</a>
           <a href="" class="link">Purchases</a>
-          <a href="./users.html" class="link">Users</a>
+          <a href="./users.html" class="link__active">Users</a>
           <a href="" class="link">Analytics</a>
           <a href="" class="link">Setings</a>
         </nav>
-        <div class="profile">
+        <a href="./profile.html" class="profile">
           <img src="./img/img.png" alt="" />
           <p>Adriano Darvin</p>
           <img class="profile__img" src="./img/care.svg" alt="" />
-        </div>
+        </a>
       </header>
 
       <label class="switch">
@@ -33,8 +33,11 @@
       </label>
 
       <section class="users container">
-        <div class="users">
+        <div class="users-title">
           <h3 class="title">Users</h3>
+          <button class="add-user">
+            <h3>Add User +</h3>
+          </button>
         </div>
         <div class="users-section">
           <button href="" class="section-administration" id="section1">Administration</button>
@@ -55,9 +58,10 @@
             <h3 class="nane-filters">Filters</h3>
           </button>
         </div>
-        <div class="users-info">
+        <div class="users-table">
+          <div class="users-info">
           <div class="info-name">
-            <input type="checkbox" name="input_name"> Name
+            <input type="checkbox" name="input_name" id="selectAll"> Name
             <img src="./img/sort.png" alt="	&#8661;">
           </div>
           <div class="info-email">
@@ -77,111 +81,14 @@
             <img src="./img/sort.png" alt="">
           </div>
           <div class="info-setting"></div>
+          </div>     
         </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change" id="openBtn">...</button>
-        </div>
-        <div class="user-info-setting close" id="myElement">
-          <button class="setting-close" id="closeBtn">
-            <img class="close-img" src="./img/delete.png" alt="x">
-          </button>
-          <div class="setting-foto">
-            <img class="foto-img" src="./img/img.png" alt="">
-          </div>
-          <div class="setting-name">
-            <p>Lesli Treeman</p>
-          </div>
-          <div class="setting-email">example@email.com</div>
-          <div class="setting-role">General Back Office</div>
-          <div class="setting-created">8/30/14</div>
-          <div class="setting-status">Active</div>
-        </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change">...</button>
-        </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change">...</button>
-        </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change">...</button>
-        </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change">...</button>
-        </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change">...</button>
-        </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change">...</button>
-        </div>
-        <div class="user-info">
-          <div class="user-name">
-            <input type="checkbox">
-            <img src="./img/img.png" alt="">
-            <p>Lesli Treeman</p></div>
-          <div class="user-email">example@email.com</div>
-          <div class="user-role">General Back Office</div>
-          <div class="user-created">8/30/14</div>
-          <div class="user-status">Active</div>
-          <button class="user-change">...</button>
-        </div>
+        
       </section>
+
+
+
+
     </div>
 
 

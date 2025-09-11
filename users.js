@@ -32,14 +32,32 @@ const section1 = document.getElementById('section1');
 
 // info User-setting открывает профиль клиента
 
-openBtn.addEventListener('click', function() {
-      myElement.classList.remove('close'); // Удаляем класс 'close'
-    });
+// openBtn.addEventListener('click', function() {
+//       myElement.classList.remove('close'); // Удаляем класс 'close'
+//     });
 
-    closeBtn.addEventListener('click', function() {
-      myElement.classList.add('close'); // Добавляем класс 'close'
-    });
+//     closeBtn.addEventListener('click', function() {
+//       myElement.classList.add('close'); // Добавляем класс 'close'
+//     });
 
+
+// const openButtons = document.querySelectorAll('.user-info');
+//     const closeButtons = document.querySelectorAll('.setting-close');
+//     const myElement = document.getElementById('myElement');
+
+//     // Обработчик для кнопок "Open"
+//     openButtons.forEach(button => {  // Перебираем все кнопки с классом "open-button"
+//         button.addEventListener('click', function() {
+//             myElement.classList.remove('close'); // Показываем элемент
+//         });
+//     });
+
+//     // Обработчик для кнопок "Close"
+//     closeButtons.forEach(button => { // Перебираем все кнопки с классом "close-button"
+//         button.addEventListener('click', function() {
+//             myElement.classList.add('close');  // Скрываем элемент
+//         });
+//     });
 
 
     // переключение фона
@@ -48,3 +66,183 @@ const checkbox = document.getElementById('switch__input');
     checkbox.addEventListener('change', function() { // Используем function(){} вместо =>
       document.body.classList.toggle('dark-theme');
     });
+
+
+
+
+// ----------Фунция Выбрать все в таблице--------------
+
+
+const selectAllCheckbox = document.getElementById('selectAll');
+    const userCheckboxes = document.querySelectorAll('.userCheckbox');
+
+    selectAllCheckbox.addEventListener('change', function() {
+      const isChecked = this.checked;  //  Получаем состояние чекбокса "Выбрать все"
+      userCheckboxes.forEach(checkbox => {
+        checkbox.checked = isChecked;  //  Устанавливаем состояние каждого чекбокса
+      });
+    });
+
+
+
+
+    // удаление профиля
+
+    const usersContainer = document.querySelector('.users-table');
+
+    const openButtons = document.querySelectorAll('.user-info');
+    const closeButtons = document.querySelectorAll('.setting-close');
+    const myElement = document.getElementById('myElement');
+
+    // Обработчик для кнопок "Open"
+    openButtons.forEach(button => {  // Перебираем все кнопки с классом "open-button"
+        button.addEventListener('click', function() {
+            myElement.classList.remove('close'); // Показываем элемент
+        });
+    });
+
+    // Обработчик для кнопок "Close"
+    closeButtons.forEach(button => { // Перебираем все кнопки с классом "close-button"
+        button.addEventListener('click', function() {
+            myElement.classList.add('close');  // Скрываем элемент
+        });
+    });
+
+const users = [
+  {
+    id: 1,
+    name: 'John',
+    email: 'john@gmail.com',
+    role: 'admin',
+    createdOn: '2021-01-01',
+    status: 'active',
+    color_status: 'user-status-green',
+    img: './img/img.png',
+  },
+  {
+    id: 2,
+    name: 'Jane',
+    email: 'jane@gmail.com',
+    role: 'user',
+    createdOn: '2021-01-01',
+    status: 'inactive',
+    color_status: 'user-status-red',
+    img: './img/img.png',
+  },
+  {
+    id: 3,
+    name: 'Jim',
+    email: 'jim@gmail.com',
+    role: 'admin',
+    createdOn: '2021-01-01',
+    status: 'active',
+    color_status: 'user-status-green',
+    img: './img/img.png',
+  },
+  {
+    id: 4,
+    name: 'Jill',
+    email: 'jill@gmail.com',
+    role: 'user',
+    createdOn: '2021-01-01',
+    status: 'inactive',
+    color_status: 'user-status-red',
+    img: './img/img.png',
+  },
+  {
+    id: 5,
+    name: 'Jack',
+    email: 'jack@gmail.com',
+    role: 'admin',
+    createdOn: '2021-01-01',
+    status: 'active',
+    color_status: 'user-status-green',
+    img: './img/img.png',
+  },
+  {
+    id: 6,
+    name: 'Jill',
+    email: 'jill@gmail.com',
+    role: 'user',
+    createdOn: '2021-01-01',
+    status: 'inactive',
+    color_status: 'user-status-red',
+    img: './img/img.png',
+  },
+];
+
+const deleteUser = (id) => {
+  // Находим элемент пользователя в DOM
+  const userElement = document.querySelector(`[data-user-id="${id}"]`);
+
+  if (!userElement) return;
+
+  // Добавляем CSS класс для анимации удаления
+  userElement.classList.add('deleting');
+
+  // Удаляем из DOM после анимации
+  setTimeout(() => {
+    userElement.remove();
+
+    // Удаляем из массива
+    const index = users.findIndex((user) => user.id === id);
+    if (index !== -1) {
+      users.splice(index, 1);
+    }
+
+    // Обновляем нумерацию или перерисовываем таблицу если нужно
+    updateTableNumbers();
+  }, 300);
+};
+
+const updateTableNumbers = () => {
+  // Обновляем порядковые номера строк если они есть
+  const rows = document.querySelectorAll('.user-info');
+  rows.forEach((row, index) => {
+    const numberElement = row.querySelector('.row-number');
+    if (numberElement) {
+      numberElement.textContent = index + 1;
+    }
+  });
+};
+
+const confirmDeleteUser = (id) => {
+  deleteUser(id);
+};
+
+const htmlUsers = users.map((user) => {
+  return `<div class="user-info" id="openBtn" data-user-id="${user.id}" onclick=>
+              <div class="user-name">
+                <input type="checkbox" class="userCheckbox">
+                <img src="${user.img}" alt="">
+                <p>${user.name}</p>
+              </div>
+              <div class="user-email">${user.email}</div>
+              <div class="user-role">${user.role}</div>
+              <div class="user-created">${user.createdOn}</div>
+              <div class="${user.color_status}">${user.status}</div>
+              <button class="user-change">...</button>
+              <img onclick="confirmDeleteUser(${user.id})" class="trash" src="./img/trash-outline.svg" alt="Удалить пользователя" />
+            </div>
+          </div>`
+  });
+
+usersContainer.innerHTML += htmlUsers;
+
+
+            // <div class="user-info-setting close" id="myElement">
+            //   <button class="profile__created">Изменить</button>
+            //   <button class="setting-close" id="closeBtn">
+            //     <img class="close-img" src="./img/delete.png" alt="x">
+            //   </button>
+            //   <div class="setting-foto">
+            //     <img class="foto-img" src="${user.img}" alt="">
+            //   </div>
+            //   <div class="setting-name">
+            //     <p>${user.name}</p>
+            //   </div>
+            //   <div class="setting-email">${user.email}</div>
+            //   <div class="setting-role">${user.role}</div>
+            //   <div class="setting-created">${user.createdOn}</div>
+            //   <div class="setting-status ${user.color_status}">${user.status}</div>
+            // </div>  
