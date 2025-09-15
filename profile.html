@@ -47,12 +47,21 @@
       </header>
 
       <div class="profile-card container">
-    <img 
+    <div class="img-profile" id="drop-area">
+      <img 
       src="./img/img.png" 
-      alt="Фото пользователя" 
+      alt="фото" 
       class="profile-photo"
+      id="profile-photo"
+      accept="image/* "
       draggable="false"
     />
+    </div>
+    <!-- <input class="file" type="file" name="" id="" /> -->
+      <label class="file">
+        <input type="file" class="file__input" id="file__input" accept="image/*" />
+        <span class="file__slider"></span>
+      </label>
     <form id="profileForm" autocomplete="off">
       <div>
         <label for="surname">Фамилия</label>
@@ -83,5 +92,6 @@
       
     </div>
     <script src="./profile.js"></script>
+    <script src="./upload.js" ></script>
 </body>
 </html>

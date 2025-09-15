@@ -4,18 +4,23 @@
   --background-color-dark-fon: #565656;
   --color-light-fon: #000;
   --color-dark-fon: #fc9999;
+
+  --color-base: rgb(185, 185, 185);
+  --color-container: #fff;
 }
+
 
 body {
   font-family: "Roboto", sans-serif;
-  background-color: var(--background-color-light-fon);
+  background-color: var(--color-base);
   color: var(--color-light-fon);
 }
 
 body.dark-theme {
-      background-color: var(--background-color-dark-fon); /* Темная тема */
-      color: var(--color-dark-fon);
-    }
+  background-color: var(--background-color-dark-fon);
+  /* Темная тема */
+  color: var(--color-dark-fon);
+}
 
 .container {
   max-width: 1600px;
@@ -24,30 +29,36 @@ body.dark-theme {
   padding: 15px 20px;
   border-radius: var(--border-radius-container);
 }
+
 .wrapper {
   padding: 20px;
 }
+
 .header {
   height: 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: white;
+  background-color: var(--color-container);
 }
+
 .logo {
   font-size: 24px;
   color: black;
 }
+
 .nav {
   display: flex;
   gap: 30px;
   font-size: 17px;
 }
+
 .link {
   padding: auto;
   color: black;
   padding: 12px;
 }
+
 .link__active {
   color: black;
   font-weight: bolder;
@@ -55,6 +66,7 @@ body.dark-theme {
   padding: 12px;
   border-radius: var(--border-radius-container);
 }
+
 .link:hover {
   background-color: var(--background-color-fon);
   padding: 12px;
@@ -70,10 +82,12 @@ body.dark-theme {
   display: flex;
   align-items: center;
 }
+
 .profile img {
   width: 40px;
   height: 40px;
 }
+
 .profile__img {
   width: 20px;
   height: 20px;
